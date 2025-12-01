@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>L0 - Creating and Removing Elements</title>
+  <style>
+    /* Minimal styling so it looks tidy */
+    body { font-family: Arial, sans-serif; background:#f7f9fc; color:#0b1220; padding:30px; }
+    .container { max-width:600px; margin:0 auto; background:white; padding:18px; border-radius:8px; box-shadow:0 6px 18px rgba(10,20,30,0.06); }
+    h1 { margin-top:0; font-size:20px; }
+    .controls { display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
+    button { padding:8px 12px; border-radius:8px; border:none; cursor:pointer; background:#2563eb; color:white; font-weight:600; }
+    button.danger { background:#ef4444; }
+    #output { margin-top:12px; padding:12px; border-radius:6px; border:1px dashed #e6eefc; min-height:60px; background:#fbfdff; }
+    .hint { color:#6b7280; font-size:13px; margin-top:8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>L0 - Creating and Removing Elements</h1>
+
+    <!-- Controls: Add and Remove -->
+    <div class="controls">
+      <button id="addBtn">Add Paragraph</button>
+      <button id="removeBtn" class="danger">Remove Last Paragraph</button>
+    </div>
+
+    <!-- The div where paragraphs will be added/removed -->
+    <div id="output" aria-live="polite"></div>
+
+    <p class="hint">
+      Each click of <strong>Add Paragraph</strong> creates a new &lt;p&gt; element using <code>createElement</code>
+      and places it into the <code>#output</code> div using <code>appendChild</code>. The <strong>Remove Last Paragraph</strong>
+      button removes the most recently added paragraph using <code>removeChild</code>.
+    </p>
+  </div>
+
+  <script>
+    /***********************************************************************
+     * L0 - Creating and Removing Elements
+     * Uses createElement, appendChild, and removeChild as required.
+     *
+     * Author: (your name)
+     * Date: (today)
+     ************************************************************************/
+
+    // Get references to the DOM elements we need
+    const addBtn = document.getElementById('addBtn');
+    const removeBtn = document.getElementById('removeBtn');
+    const outputDiv = document.getElementById('output');
+
+    // Counter to show which paragraph number (optional, just for clarity)
+    let paragraphCount = 0;
+
+    // 1) Add Paragraph button handler
+    addBtn.addEventListener('click', function () {
+      // Increase the counter
+      paragraphCount += 1;
+
+      // createElement: creates a new <p> element in memory (not yet in the DOM)
+      const p = document.createElement('p');
+
+      // Set the text content of the paragraph.
+      // This is safe and simple; do NOT use innerHTML unless you need HTML.
+      p.textContent = 'This is a new paragraph. (Paragraph ' + paragraphCount + ')';
+
+      // appendChild: insert the new paragraph into the output div (at the end)
+      outputDiv.appendChild(p);
+
+      // Optional: keep focus on Add button for fast adding
+      addBtn.focus();
+    });
+
+    // 2) Remove Last Paragraph button handler
+    removeBtn.addEventListener('click', function () {
+      // Check if outputDiv has any child nodes (specifically paragraph elements)
+      // lastElementChild returns the last child that is an Element (ignores text nodes)
+      const last = outputDiv.lastElementChild;
+
+      if (last) {
+        // removeChild: remove the last child element from its parent
+        outputDiv.removeChild(last);
+
+        // Decrease count safely (do not go below 0)
+        paragraphCount = Math.max(0, paragraphCount - 1);
+      } else {
+        // Nothing to remove: you can show an alert or do nothing
+        alert('There are no paragraphs to remove.');
+      }
+
+      removeBtn.focus();
+    });
+
+    // Extra safety: keyboard support (Enter on Add, Delete on Remove)
+    // (Not required, but useful for accessibility)
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'a' || e.key === 'A') { // press 'A' to add
+        addBtn.click();
+      } else if (e.key === 'r' || e.key === 'R') { // press 'R' to remove
+        removeBtn.click();
+      }
+    });
+  </script>
+</body>
+</html>
